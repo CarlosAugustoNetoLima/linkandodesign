@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+  :root { --ink: #22231f; --cream: #f3eee5; --tan: #b7a48e; --font: "Montserrat"; }
+  #bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  #shade { position: absolute; inset: 0; }
+  #grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; }
+  #stage { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 540px 900px; }
+  .card { position: absolute; overflow: hidden; background: var(--ink); transform-style: preserve-3d; }
+  .card img { position: absolute; display: block; }
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+    background: linear-gradient(125deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 28%); }
+  #hero { left: 50%; top: 900px; width: 1000px; height: 625px; margin: -312.5px 0 0 -500px; border-radius: 18px;
+    transform: rotateX(9deg) rotateY(-15deg) rotateZ(-2deg);
+    box-shadow: 0 80px 160px rgba(0,0,0,.55), 0 20px 40px rgba(0,0,0,.35); }
+  #detail { border-radius: 16px; transform: translateZ(120px) rotateX(6deg) rotateY(12deg) rotateZ(2deg);
+    box-shadow: 0 60px 120px rgba(0,0,0,.6), 0 14px 30px rgba(0,0,0,.4); }
+  #logo { position: absolute; left: 50%; top: 330px; transform: translateX(-50%); color: var(--cream); }
+  #logo svg, #logo img { width: 100%; height: auto; display: block; }
+  #kicker { position: absolute; left: 0; right: 0; top: 1520px; text-align: center; color: var(--tan);
+    font: 500 28px/1 var(--font), sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+  #sign { position: absolute; left: 0; right: 0; top: 1590px; text-align: center; color: var(--cream); opacity: .55;
+    font: 400 22px/1 var(--font), sans-serif; letter-spacing: .12em; }
+</style></head>
+<body>
+<div id="bg"></div><div id="shade"></div>
+<svg id="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div id="logo"></div>
+<div id="stage">
+  <div class="card" id="hero"><img id="heroImg"></div>
+  <div class="card" id="detail"><img id="detailImg"></div>
+</div>
+<div id="kicker"></div>
+<div id="sign">linkandodesign.com</div>
+<script>
+// Capa padrão dos reels em ângulo: logo, tela principal inclinada, um detalhe em close
+// e a linha tipo · setor · local, tudo nas cores e na fonte do projeto.
+// Fica dentro de 240–1680 px para sobreviver ao recorte 3:4 da grade do perfil.
+window.setup = async (reel, cover, logoSvg) => {
+  const th = reel.theme ?? {};
+  const root = document.documentElement.style;
+  for (const [k, v] of Object.entries({ ink: th.ink, cream: th.text, tan: th.label, font: th.font && `"${th.font}"` })) if (v) root.setProperty(`--${k}`, v);
+  const l = document.createElement("link");
+  l.rel = "stylesheet";
+  l.href = th.fontUrl ?? "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=block";
+  const css = new Promise((ok) => { l.onload = l.onerror = ok; });
+  document.head.appendChild(l);
+  if (th.signStretch) for (const id of ["kicker", "sign"]) document.getElementById(id).style.fontStretch = th.signStretch;
+
+  const bg = document.getElementById("bg");
+  if (reel.background.startsWith("/")) bg.style.backgroundImage = `url(${reel.background})`;
+  else bg.style.background = reel.background;
+  const ink = th.ink ?? "#22231f";
+  document.getElementById("shade").style.background =
+    `linear-gradient(to bottom, ${ink}cc 0%, ${ink}55 26%, ${ink}33 46%, ${ink}cc 66%, ${ink}f5 77%, ${ink} 100%)`;
+
+  const lg = document.getElementById("logo");
+  lg.innerHTML = logoSvg;
+  lg.style.width = (cover.logoWidth ?? Math.round((th.logoWidth ?? 300) * 0.8)) + "px";
+  if (th.logoStyle) lg.style.cssText += th.logoStyle;
+  document.getElementById("kicker").textContent = cover.kicker;
+
+  const hero = document.getElementById("heroImg");
+  hero.src = `/takes/${cover.hero}`;
+  hero.style.cssText = "left:0;top:0;width:100%;height:100%";
+
+  // detalhe: recorte (em px de 1440×900) mostrado com a largura pedida
+  const d = cover.detail, w = d.width ?? 520, k = w / d.w;
+  const box = document.getElementById("detail");
+  box.style.width = w + "px";
+  box.style.height = d.h * k + "px";
+  box.style.left = (d.left ?? 470) + "px";
+  box.style.top = (d.top ?? 1080) + "px";
+  const di = document.getElementById("detailImg");
+  di.src = `/takes/${d.frame}`;
+  di.style.cssText = `width:${1440 * k}px;left:${-d.x * k}px;top:${-d.y * k}px`;
+
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  await css;
+  await document.fonts.load(`400 22px ${th.font ? `"${th.font}"` : "Montserrat"}`).catch(() => {});
+  await document.fonts.load(`500 28px ${th.font ? `"${th.font}"` : "Montserrat"}`).catch(() => {});
+  await document.fonts.ready;
+};
+</script>
+</body></html>

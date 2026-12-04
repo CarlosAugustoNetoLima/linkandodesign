@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+  :root { --ink: #22231f; --cream: #f3eee5; --tan: #b7a48e; }
+  #bg { position: absolute; inset: -60px; background-size: cover; background-position: center; will-change: transform, filter; }
+  #shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(34,35,31,0) 50%, rgba(34,35,31,.8) 100%); }
+  #stage { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 540px 960px; overflow: hidden; }
+  .plane { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 70px 140px rgba(0,0,0,.55), 0 0 0 1px rgba(243,238,229,.10); background: var(--ink); backface-visibility: hidden; }
+  .plane img { width: 100%; height: 100%; display: block; }
+  .plane .sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; }
+  #dof { position: absolute; inset: 0; pointer-events: none; }
+  #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 60%, rgba(10,10,9,.4) 100%); }
+  #logo { position: absolute; left: 50%; top: 1010px; width: 440px; margin-left: -220px; color: var(--cream); }
+  #logo svg, #logo img { width: 100%; height: auto; display: block; }
+  #sign { position: absolute; left: 0; right: 0; top: 960px; text-align: center; font: 500 21px/1 var(--font), sans-serif; letter-spacing: .34em; text-transform: uppercase; color: var(--tan); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="shade"></div>
+<div id="stage">
+  <div class="plane" id="p0"><img><div class="sheen"></div></div>
+  <div class="plane" id="p1"><img><div class="sheen"></div></div>
+</div>
+<div id="dof"></div>
+<div id="vig"></div>
+<div id="logo"></div>
+<div id="sign">linkandodesign.com</div>
+<script>
+// 9:16 (Reels). Posições de logo e assinatura vêm pensadas para 1350 de altura e descem junto com o centro
+const W = 1080, H = 1920, SHIFT = (H - 1350) / 2;
+let R, planes;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+const mix = (a, b, k) => a + (b - a) * k;
+const KEYS = ["x", "y", "s", "rx", "ry", "rz", "dx", "dy"];
+
+// câmera de um plano: o ponto (x, y) da página fica no centro do quadro (deslocado por dx, dy).
+// shot.keys = [{ t, x, y, s, rx, ry, rz, dx, dy }], cada chave herda o que não muda da anterior
+function cam(shot, t) {
+  const keys = shot.keys.reduce((acc, k) => [...acc, { ...(acc[acc.length - 1] ?? {}), ...k }], []);
+  let i = 0;
+  while (i < keys.length - 1 && t >= keys[i + 1].t) i++;
+  const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+  const k = b === a ? 0 : ease(clamp((t - a.t) / (b.t - a.t)));
+  const c = {};
+  for (const key of KEYS) c[key] = mix(a[key] ?? 0, b[key] ?? 0, k);
+  // closes ganham zoom proporcional à altura extra; a tela pequena da abertura e do fecho fica como está
+  const z = (R.zoom ?? 1.4) - 1;
+  c.s *= 1 + z * clamp((c.s - 0.65) / 0.6);
+  return c;
+}
+
+function place(el, c, extra = 1, op = 1, blur = 0) {
+  const s = c.s * extra;
+  el.style.transform = `translate3d(${W / 2 + (c.dx || 0)}px, ${H / 2 + (c.dy || 0)}px, 0) rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg) scale(${s}) translate(${-c.x}px, ${-c.y}px)`;
+  el.style.opacity = op;
+  el.style.filter = blur > 0.05 ? `blur(${blur}px)` : "none";
+  // brilho leve que corre pelo plano conforme ele gira
+  const g = 50 + c.ry * 2.2;
+  el.querySelector(".sheen").style.background = `linear-gradient(${105 + c.rz * 3}deg, transparent ${g - 30}%, rgba(243,238,229,.07) ${g}%, transparent ${g + 30}%)`;
+}
+
+const srcOf = (shot, t) => {
+  const take = R.takes[shot.take];
+  const i = Math.max(0, Math.min(take.frames - 1, Math.round((t - shot.takeAt) * R.fps)));
+  return `/takes/${shot.take}/${String(i).padStart(4, "0")}.jpg`;
+};
+
+window.setup = async (reel, logoSvg) => {
+  R = reel;
+  planes = [document.getElementById("p0"), document.getElementById("p1")];
+  const th = R.theme ?? {};
+  const root = document.documentElement.style;
+  for (const [k, v] of Object.entries({ ink: th.ink, cream: th.text, tan: th.label, font: th.font && `"${th.font}"` })) if (v) root.setProperty(`--${k}`, v);
+  if (th.fontUrl) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = th.fontUrl; document.head.appendChild(l); }
+  else { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500&display=block"; document.head.appendChild(l); }
+  if (th.signCase) document.getElementById("sign").style.textTransform = th.signCase;
+  if (th.signSpacing) document.getElementById("sign").style.letterSpacing = th.signSpacing;
+  const lg = document.getElementById("logo");
+  lg.innerHTML = logoSvg;
+  if (th.logoWidth) { lg.style.width = th.logoWidth + "px"; lg.style.marginLeft = -th.logoWidth / 2 + "px"; }
+  lg.style.top = (th.logoTop ?? 1010) + SHIFT + "px";
+  document.getElementById("sign").style.top = (th.signTop ?? 960) + SHIFT + "px";
+  if (th.shade) document.getElementById("shade").style.background = th.shade;
+  // fundo: imagem do projeto ou um degradê CSS com as cores da marca
+  const css = /^(linear|radial|conic)-gradient/.test(R.background);
+  document.getElementById("bg").style.backgroundImage = css ? R.background : `url(${R.background})`;
+  if (th.signStretch) document.getElementById("sign").style.fontStretch = th.signStretch;
+  if (th.logoStyle) document.getElementById("logo").style.cssText += th.logoStyle;
+  await new Promise((r) => setTimeout(r, 300));
+  await document.fonts.load(`500 21px ${th.font ? `"${th.font}"` : "Montserrat"}`).catch(() => {});
+  await document.fonts.ready;
+  if (!css) await new Promise((r) => { const i = new Image(); i.onload = r; i.onerror = r; i.src = R.background; });
+  return { duration: R.duration };
+};
+
+window.frame = async (t) => {
+  const T = R.transition;
+  // fundo: render do prédio, escurecendo e desfocando conforme a tela toma o quadro
+  const bgK = ease(clamp((t - 2.6) / 1.8));
+  const endK = ease(clamp((t - R.outro.from) / 1.6));
+  const bg = document.getElementById("bg");
+  bg.style.transform = `scale(${1.06 + t * 0.006}) translate(${-t * 1.2}px, ${t * 0.6}px)`;
+  bg.style.filter = `blur(${mix(1.5, 16, bgK)}px) brightness(${mix(0.78, 0.5, bgK)}) saturate(${mix(1, 0.85, bgK)})`;
+  document.getElementById("shade").style.opacity = 1 - endK;
+  bg.style.opacity = 1 - endK;
+
+  // planos ativos (no máximo dois, na troca)
+  // corte "none": a tomada troca no mesmo quadro, sem sobreposição (a imagem continua igual)
+  const active = R.shots.filter((s, i) => {
+    const next = R.shots[i + 1];
+    const a = s.cut === "none" ? s.from : s.from - T;
+    const b = next && next.cut === "none" ? next.from : s.to + T;
+    return t >= a && t < b;
+  });
+  const jobs = [];
+  planes.forEach((p, i) => {
+    const shot = active[i];
+    if (!shot) { p.style.opacity = 0; return; }
+    let extra = 1, op = 1, blur = 0;
+    const inK = shot.cut === "none" ? 1 : clamp((t - (shot.from - T)) / (2 * T));
+    const next = R.shots[R.shots.indexOf(shot) + 1];
+    const outK = next && next.cut !== "none" ? clamp((t - (shot.to - T)) / (2 * T)) : 0;
+    if (inK < 1) { const e = ease(inK); extra *= mix(0.82, 1, e); op = e; blur = (1 - e) * 10; }
+    if (outK > 0) { const e = ease(outK); extra *= mix(1, 1.28, e); op = Math.min(op, 1 - e); blur = Math.max(blur, e * 14); }
+    if (shot.cut === "none" && t < shot.from) { p.style.opacity = 0; return; }
+    place(p, cam(shot, t), extra, op, blur);
+    p.style.zIndex = outK > 0 ? 1 : 2;
+    const img = p.querySelector("img");
+    const src = srcOf(shot, t);
+    if (img.getAttribute("src") !== src) { img.setAttribute("src", src); jobs.push(img.decode().catch(() => {})); }
+  });
+
+  // desfoque de profundidade: as bordas do quadro saem de foco, o centro fica nítido
+  const d = R.dof.find((x) => t >= x.from && t < x.to);
+  const dof = document.getElementById("dof");
+  const amt = d ? d.blur * clamp((t - d.from) / 0.6) * clamp((d.to - t) / 0.6) : 0;
+  dof.style.backdropFilter = amt > 0.1 ? `blur(${amt}px)` : "none";
+  const fy = d?.fy ?? 50, fx = d?.fx ?? 50;
+  dof.style.webkitMaskImage = dof.style.maskImage = `radial-gradient(ellipse ${d?.w ?? 46}% ${d?.h ?? 30}% at ${fx}% ${fy}%, transparent 35%, black 100%)`;
+
+  // logo do Cinnamon embaixo da tela na abertura
+  const lg = document.getElementById("logo");
+  const lk = clamp((t - 2.7) / 0.7);
+  lg.style.opacity = 1 - ease(lk);
+  lg.style.transform = `translateY(${ease(lk) * 60}px)`;
+
+  const sk = easeOut(clamp((t - R.outro.sign) / 1.0));
+  const sign = document.getElementById("sign");
+  sign.style.opacity = sk;
+  sign.style.transform = `translateY(${(1 - sk) * 18}px)`;
+  await Promise.all(jobs);
+};
+</script>
+</body>
+</html>

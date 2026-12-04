@@ -4,53 +4,34 @@ import { createElement, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { EMAIL } from "@/lib/contact";
+import { optionsInText } from "@/lib/diagnosis-options";
 
-export type Message = { from: "agent" | "user"; text: string };
+// Faixas do orçamento: moeda sugerida e os rótulos de cada moeda (o servidor manda em [[faixas:...]]).
+export type Budget = { cur: string; sets: Record<string, string[]> };
+export type Message = { from: "agent" | "user"; text: string; options?: string; budget?: Budget };
 
-const fallback = {
+export const BRIEFING_DRAFT_KEY = "linkando:briefing-draft";
+
+const rescue = {
   pt: {
-    pricing: {
-      brand:
-        "O valor depende do escopo e só sai na proposta, que o time envia por e-mail em até 24h depois do diagnóstico. O diagnóstico é gratuito: faça aqui no chat ou em /briefing.",
-      site: "O valor depende do escopo e só sai na proposta, que o time envia por e-mail em até 24h depois do diagnóstico. O diagnóstico é gratuito: faça aqui no chat ou em /briefing.",
-      redesign:
-        "O valor depende do escopo e só sai na proposta, que o time envia por e-mail em até 24h depois do diagnóstico. O diagnóstico é gratuito: faça aqui no chat ou em /briefing.",
-      general:
-        "O valor depende do escopo e só sai na proposta, que o time envia por e-mail em até 24h depois do diagnóstico. O diagnóstico é gratuito: faça aqui no chat ou em /briefing.",
-    },
-    deadline:
-      "Depende do serviço: landing pages em 1–2 semanas, sites completos em 4–8 semanas, branding completo em 3–6 semanas. São estimativas, contadas a partir do início efetivo do projeto.",
-    process: (n: number, titles: string) =>
-      `Nosso processo tem ${n} etapas: ${titles}. Cada etapa é validada com você antes de avançar.`,
-    services:
-      "Trabalhamos com: Desenvolvimento de Marca, Redesign de Identidade, Criação de Site, Landing Page, Redesign de Site e sistemas internos. Qual desses faz mais sentido para você agora?",
-    portfolio:
-      "Temos sites, landing pages, marcas e sistemas recentes no portfólio, do imobiliário à música ao vivo, com clientes no Brasil, EUA, Portugal e França. Veja as apresentações em /apresentacoes. Quer que eu indique a mais parecida com o seu caso?",
-    diagnosis:
-      "Eu conduzo o diagnóstico por aqui, mas estou com instabilidade agora. Para não perder tempo, preencha o diagnóstico em /briefing (leva poucos minutos): o time analisa e envia a proposta por e-mail, com prazos e valores.",
-    cta: "Estou com instabilidade agora. Para seguir, preencha o diagnóstico em /briefing (poucos minutos): o time responde em até 24h.",
+    askContact:
+      "Estou com instabilidade agora e não quero que você perca o que já me contou. Me passe seu e-mail aqui: envio esta conversa ao time, que continua o diagnóstico com você por e-mail em até 24h. Se preferir, o /briefing já abre com o que você escreveu.",
+    again:
+      "Ainda estou com instabilidade. Deixe seu e-mail aqui que eu envio a conversa ao time, ou siga pelo /briefing, que já abre com o que você escreveu.",
+    sent: (contact: string) =>
+      `Pronto, enviei a conversa ao time. A resposta chega em ${contact} em até 24h. Pode fechar esta página.`,
+    contactKnown: (contact: string) =>
+      `Estou com instabilidade agora. Para você não perder o que já me contou, enviei a conversa até aqui ao time, que continua o diagnóstico com você em ${contact} em até 24h. Se preferir completar agora, o /briefing já abre com o que você escreveu.`,
   },
   en: {
-    pricing: {
-      brand:
-        "Pricing depends on the scope. The proposal the team sends by email, within 24 hours of your diagnosis, includes the values in US dollars. Request your diagnosis here in the chat or at /briefing.",
-      site: "Pricing depends on the scope. The proposal the team sends by email, within 24 hours of your diagnosis, includes the values in US dollars. Request your diagnosis here in the chat or at /briefing.",
-      redesign:
-        "Pricing depends on the scope. The proposal the team sends by email, within 24 hours of your diagnosis, includes the values in US dollars. Request your diagnosis here in the chat or at /briefing.",
-      general:
-        "Pricing depends on the scope. The proposal the team sends by email, within 24 hours of your diagnosis, includes the values in US dollars. Request your diagnosis here in the chat or at /briefing.",
-    },
-    deadline:
-      "It depends on the service: landing pages in 1–2 weeks, full websites in 4–8 weeks, full branding in 3–6 weeks. These are estimates, counted from the actual start of the project.",
-    process: (n: number, titles: string) =>
-      `Our process has ${n} steps: ${titles}. Each step is validated with you before moving on.`,
-    services:
-      "We work with: Brand Development, Identity Redesign, Website Creation, Landing Pages, Website Redesign and internal systems. Which of these makes the most sense for you right now?",
-    portfolio:
-      "We have recent websites, landing pages, brands and systems in the portfolio, from real estate to live music, with clients in Brazil, the US, Portugal and France. See the presentations at /apresentacoes. Want me to point out the one closest to your case?",
-    diagnosis:
-      "I run the diagnosis here, but I'm having connection trouble right now. To save you time, fill in the diagnosis at /briefing (it takes a few minutes): the team reviews it and sends the proposal by email, with timelines and values.",
-    cta: "I'm having connection trouble right now. To continue, fill in the diagnosis at /briefing (a few minutes): the team replies within 24 hours.",
+    askContact:
+      "I'm having connection trouble right now and I don't want you to lose what you've told me. Share your email here: I'll send this conversation to the team, who will continue the diagnosis with you by email within 24 hours. If you prefer, /briefing opens with what you've written.",
+    again:
+      "I'm still having connection trouble. Leave your email here and I'll send the conversation to the team, or continue at /briefing, which opens with what you've written.",
+    sent: (contact: string) =>
+      `Done, I've sent the conversation to the team. The reply will reach ${contact} within 24 hours. You can close this page.`,
+    contactKnown: (contact: string) =>
+      `I'm having connection trouble right now. So you don't lose what you've told me, I've sent the conversation so far to the team, who will continue the diagnosis with you at ${contact} within 24 hours. If you'd rather finish now, /briefing opens with what you've written.`,
   },
 } as const;
 
@@ -60,7 +41,7 @@ export const privacy = {
     toggle: "Privacidade",
     items: [
       "Quem responde: um assistente de IA (Google Gemini). Suas mensagens, inclusive nome e e-mail que você digitar aqui, são processadas pelo Google. No plano gratuito, o Google pode usar o conteúdo para melhorar os produtos dele. Por isso, não envie dados sensíveis aqui.",
-      "O que guardamos: nada fica salvo no site. Só se você informar e-mail ou telefone, a conversa é enviada por e-mail ao time da Linkando Design, para respondermos a você.",
+      "O que guardamos: só se você informar e-mail ou telefone, a conversa vai por e-mail ao time da Linkando Design e fica registrada na planilha de atendimento do estúdio (Google), para preparar a proposta e acompanhar o contato. Guardamos por até 2 anos.",
       `Responsável: Linkando Design, ${EMAIL}. Para acessar, corrigir ou apagar seus dados (LGPD, art. 18), escreva para esse e-mail.`,
     ],
   },
@@ -69,7 +50,7 @@ export const privacy = {
     toggle: "Privacy",
     items: [
       "Who replies: an AI assistant (Google Gemini). Your messages, including any name and email you type here, are processed by Google. On the free plan, Google may use content to improve its products, so please don't share sensitive data here.",
-      "What we keep: nothing is stored on the site. Only if you share an email or phone is the conversation emailed to the Linkando Design team so we can reply.",
+      "What we keep: only if you share an email or phone, the conversation is emailed to the Linkando Design team and recorded in the studio's client spreadsheet (Google), to prepare the proposal and follow up. We keep it for up to 2 years.",
       `Controller: Linkando Design, ${EMAIL}. To access, correct or delete your data, write to that address.`,
     ],
   },
@@ -92,15 +73,37 @@ export function stripMarkers(text: string): string {
   return text.replace(/\[\[[^\]]*\]\]/g, "").replace(/\[\[[^\]]*\]?$/, "").trimEnd();
 }
 
+const BUDGET_RE = /\[\[\s*faixas:([^\]]+)\]\]/i;
+
+// Lê o marcador de faixas. Inválido (JSON quebrado, sem a moeda sugerida) vira null e não mostra botões.
+export function budgetIn(text: string): Budget | null {
+  const raw = text.match(BUDGET_RE)?.[1];
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(decodeURIComponent(raw)) as { cur?: unknown; sets?: unknown };
+    if (typeof v.cur !== "string" || !v.sets || typeof v.sets !== "object") return null;
+    const sets: Record<string, string[]> = {};
+    for (const [cur, list] of Object.entries(v.sets as Record<string, unknown>)) {
+      if (Array.isArray(list) && list.length && list.every((x) => typeof x === "string")) sets[cur] = list as string[];
+    }
+    return sets[v.cur] ? { cur: v.cur, sets } : null;
+  } catch {
+    return null;
+  }
+}
+
 type LeadStatus = "partial" | "complete" | "out";
 type LeadState = "none" | LeadStatus;
 
-function leadBody(locale: Locale, contact: string, status: LeadStatus, msgs: Message[]): string {
+// Moeda do lead: a escolhida na tela; sem escolha, a das últimas faixas mostradas.
+function leadBody(locale: Locale, contact: string, status: LeadStatus, msgs: Message[], pickedCur?: string): string {
+  const shown = [...msgs].reverse().find((m) => m.budget)?.budget?.cur;
   return JSON.stringify({
     locale,
     contact,
     status,
     website: "",
+    currency: pickedCur ?? shown,
     messages: msgs.map((m) => ({ role: m.from === "user" ? "user" : "assistant", content: m.text })),
   });
 }
@@ -122,29 +125,16 @@ export function renderText(text: string) {
   });
 }
 
-function fallbackReply(locale: Locale, input: string, greeting: string): string {
-  const f = fallback[locale];
-  const t = input.toLowerCase();
-  if (/diagn[oó]stic|diagnos/.test(t)) return f.diagnosis;
-  if (/or[cç]amento|proposta|\bquote\b|proposal|come[cç]ar|\bstart\b|contratar|\bhire\b/.test(t)) return f.cta;
-  if (/quanto custa|preço|preco|valor|investimento|custo|how much|price|pricing|cost/.test(t)) {
-    if (/marca|branding|identidade|brand|identity/.test(t)) return f.pricing.brand;
-    if (/redesign/.test(t)) return f.pricing.redesign;
-    if (/site|landing|página|pagina|web/.test(t)) return f.pricing.site;
-    return f.pricing.general;
+export function saveBriefingDraft(locale: Locale, msgs: Message[], contact: string | null) {
+  try {
+    const header = locale === "pt" ? "Do chat de diagnóstico:" : "From the diagnosis chat:";
+    const lines = msgs.filter((m) => m.from === "user").map((m) => `- ${m.text}`);
+    const details = [header, ...lines].join("\n").slice(0, 4000);
+    const email = contact && EMAIL_RE.test(contact) ? contact : "";
+    sessionStorage.setItem(BRIEFING_DRAFT_KEY, JSON.stringify({ details, email }));
+  } catch {
+    // sessionStorage indisponível (modo privado, bloqueio): o rascunho é só um atalho
   }
-  if (/prazo|tempo|quanto tempo|demora|data|entrega|timeline|how long|deadline|delivery/.test(t))
-    return f.deadline;
-  if (/como funciona|processo|etapas|metodologia|process|how does|method/.test(t)) {
-    const steps = getDictionary(locale).home.method.steps;
-    return f.process(steps.length, steps.map((s) => s.title).join(" → "));
-  }
-  if (/serviço|servico|o que voc|fazem|oferec|service|what do you/.test(t)) return f.services;
-  if (/portfolio|portfólio|trabalhos anteriores|cases|projetos|projects|work/.test(t))
-    return f.portfolio;
-  const isGreeting = t.split(/[^a-zà-ÿ]+/).some((w) => ["oi", "olá", "ola", "hey", "hi", "hello"].includes(w));
-  if (isGreeting || /bom dia|boa tarde|boa noite/.test(t)) return greeting;
-  return f.cta;
 }
 
 export function useDiagnosisChat(locale: Locale) {
@@ -155,6 +145,9 @@ export function useDiagnosisChat(locale: Locale) {
   const contactRef = useRef<string | null>(null);
   const leadStateRef = useRef<LeadState>("none");
   const messagesRef = useRef<Message[]>([]);
+  const rescueRef = useRef(false);
+  // Moeda escolhida pelo visitante nas faixas (EN: € ou US$). Ref, para o pagehide e o envio lerem o valor atual.
+  const budgetCurRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     messagesRef.current = messages;
@@ -167,12 +160,16 @@ export function useDiagnosisChat(locale: Locale) {
       leadStateRef.current = "partial";
       navigator.sendBeacon(
         "/api/chat/lead",
-        new Blob([leadBody(locale, contact, "partial", messagesRef.current)], { type: "application/json" }),
+        new Blob([leadBody(locale, contact, "partial", messagesRef.current, budgetCurRef.current)], { type: "application/json" }),
       );
     }
     window.addEventListener("pagehide", onPageHide);
     return () => window.removeEventListener("pagehide", onPageHide);
   }, [locale]);
+
+  function setBudgetCurrency(cur: string) {
+    budgetCurRef.current = cur;
+  }
 
   function postLead(status: LeadStatus, msgs: Message[]) {
     const contact = contactRef.current ?? "";
@@ -182,7 +179,7 @@ export function useDiagnosisChat(locale: Locale) {
     fetch("/api/chat/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: leadBody(locale, contact, status, msgs),
+      body: leadBody(locale, contact, status, msgs, budgetCurRef.current),
     }).catch(() => {
       leadStateRef.current = prev;
     });
@@ -195,8 +192,19 @@ export function useDiagnosisChat(locale: Locale) {
 
     const nextMessages: Message[] = [...messages, { from: "user", text: trimmed }];
     const email = trimmed.match(EMAIL_RE)?.[0];
+    const newContact = email ?? findPhone(trimmed);
     if (email) contactRef.current = email;
     else if (!contactRef.current) contactRef.current = findPhone(trimmed);
+
+    if (rescueRef.current && newContact && contactRef.current) {
+      const done: Message[] = [...nextMessages, { from: "agent", text: rescue[locale].sent(contactRef.current) }];
+      setMessages(done);
+      postLead("partial", done);
+      rescueRef.current = false;
+      busyRef.current = false;
+      return;
+    }
+
     let reply = "";
     setMessages(nextMessages);
     setTyping(true);
@@ -208,6 +216,7 @@ export function useDiagnosisChat(locale: Locale) {
         body: JSON.stringify({
           locale,
           website: "",
+          budgetCurrency: budgetCurRef.current,
           messages: nextMessages.map((m) => ({
             role: m.from === "user" ? "user" : "assistant",
             content: m.text,
@@ -229,6 +238,7 @@ export function useDiagnosisChat(locale: Locale) {
         reply = acc;
         if (!started) {
           started = true;
+          rescueRef.current = false;
           setTyping(false);
           setMessages((m) => [...m, { from: "agent", text: "" }]);
         }
@@ -241,12 +251,30 @@ export function useDiagnosisChat(locale: Locale) {
       }
 
       if (!started) throw new Error("resposta vazia");
+      // Respostas prontas: o id vem da IA, os rótulos vêm do catálogo (DiagnosisChat) ou das faixas do servidor.
+      const options = optionsInText(acc);
+      const budget = options === "budget" ? budgetIn(acc) : null;
+      if (options && (options !== "budget" || budget)) {
+        setMessages((m) => {
+          const copy = [...m];
+          copy[copy.length - 1] = { ...copy[copy.length - 1], options, ...(budget ? { budget } : {}) };
+          return copy;
+        });
+      }
     } catch {
+      saveBriefingDraft(locale, nextMessages, contactRef.current);
       setTyping(false);
-      setMessages((m) => [
-        ...m,
-        { from: "agent", text: fallbackReply(locale, trimmed, t.greeting) },
-      ]);
+      const contact = contactRef.current;
+      if (contact && leadStateRef.current !== "complete") {
+        const text = rescue[locale].contactKnown(contact);
+        setMessages((m) => [...m, { from: "agent", text }]);
+        postLead("partial", [...nextMessages, { from: "agent", text }]);
+      } else if (rescueRef.current) {
+        setMessages((m) => [...m, { from: "agent", text: rescue[locale].again }]);
+      } else {
+        rescueRef.current = true;
+        setMessages((m) => [...m, { from: "agent", text: rescue[locale].askContact }]);
+      }
     } finally {
       busyRef.current = false;
       setTyping(false);
@@ -258,5 +286,5 @@ export function useDiagnosisChat(locale: Locale) {
     }
   }
 
-  return { messages, typing, send };
+  return { messages, typing, send, setBudgetCurrency };
 }

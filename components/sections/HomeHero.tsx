@@ -29,16 +29,16 @@ export default function HomeHero({ locale }: { locale: Locale }) {
     <>
       <section className="px-4 sm:px-6 pt-0 pb-6 md:pb-8">
         
-        <div className="relative overflow-hidden rounded-[24px] bg-charcoal px-6 py-6 text-white sm:px-8 md:px-12 md:py-8 lg:px-12 lg:py-9">
+        <div data-diag-origin className="relative overflow-hidden rounded-[24px] bg-charcoal px-6 py-6 text-white sm:px-8 md:px-12 md:py-8 lg:px-12 lg:py-9">
           <LivingDots contained className="rounded-[24px]" />
           <div className="relative z-10">
             
             <h1
-              className={`hero-in font-display text-balance text-[clamp(2.75rem,12vw,3.5rem)] lg:whitespace-nowrap ${titleSize} leading-[1.06] tracking-[-0.03em] font-extrabold uppercase`}
+              className={`hero-in font-display text-balance text-[clamp(2.75rem,12vw,3.5rem)] lg:whitespace-nowrap ${titleSize} leading-[1.06] tracking-[-0.03em] font-extrabold uppercase text-[var(--paper)]`}
               style={{ ["--i" as string]: 1 }}
             >
               
-              <span className="text-white/55">{t.title1}</span>{" "}
+              <span>{t.title1}</span>{" "}
               {t.title2}
             </h1>
 

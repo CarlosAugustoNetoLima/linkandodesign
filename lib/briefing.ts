@@ -34,6 +34,7 @@ export type BriefingCopy = {
     budget: string;
     deadlines: Option[];
     budgets: Option[];
+    fromChat: string;
   };
   privacy: string;
   steps: { next: string; back: string; step: string; of: string };
@@ -91,8 +92,9 @@ export const briefingCopy: Record<Locale, BriefingCopy> = {
         { id: "b4", label: "Acima de R$ 20 mil" },
         { id: "talk", label: "Prefiro conversar" },
       ],
+      fromChat: "Trouxemos o que você escreveu no chat. Complete ou ajuste à vontade.",
     },
-    privacy: `Usamos estes dados só para responder ao seu pedido e preparar a proposta. Eles chegam por e-mail ao time da Linkando Design (${EMAIL}). Para corrigir ou apagar, escreva para esse endereço.`,
+    privacy: `Usamos estes dados só para responder ao seu pedido e preparar a proposta. Eles chegam por e-mail ao time da Linkando Design (${EMAIL}) e ficam registrados na planilha de atendimento do estúdio (Google) por até 2 anos. Para corrigir ou apagar, escreva para esse endereço.`,
     steps: { next: "Continuar", back: "Voltar", step: "Etapa", of: "de" },
     submit: "Solicitar diagnóstico",
     sending: "Enviando…",
@@ -155,8 +157,9 @@ export const briefingCopy: Record<Locale, BriefingCopy> = {
         { id: "b4", label: "Over €5,000" },
         { id: "talk", label: "I'd rather discuss it" },
       ],
+      fromChat: "We brought what you wrote in the chat. Complete or adjust it as you like.",
     },
-    privacy: `We use this information only to reply to your request and prepare the proposal. It reaches the Linkando Design team by email (${EMAIL}). To correct or delete it, write to that address.`,
+    privacy: `We use this information only to reply to your request and prepare the proposal. It reaches the Linkando Design team by email (${EMAIL}) and is recorded in the studio's client spreadsheet (Google) for up to 2 years. To correct or delete it, write to that address.`,
     steps: { next: "Continue", back: "Back", step: "Step", of: "of" },
     submit: "Request diagnosis",
     sending: "Sending…",

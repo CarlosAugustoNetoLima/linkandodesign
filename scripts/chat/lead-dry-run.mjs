@@ -48,7 +48,7 @@ writeFileSync(`${base}.html`, mail.html);
 writeFileSync(
   `${base}.json`,
   JSON.stringify(
-    { cls: extras.cls, briefing: extras.briefing, draft: extras.draft, options: extras.proposal?.options ?? null, urgencyPct: extras.proposal?.urgencyPct ?? null, band: extras.band, warning: extras.warning },
+    { cls: extras.cls, briefing: extras.briefing, draft: extras.draft, options: extras.proposal?.options ?? null, urgencyPct: extras.proposal?.urgencyPct ?? null, doc: extras.proposal?.doc ?? null, band: extras.band, warning: extras.warning },
     null,
     2,
   ),

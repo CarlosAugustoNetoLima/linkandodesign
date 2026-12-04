@@ -1,0 +1,361 @@
+{
+ "url": "http://127.0.0.1:8033/index.html",
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "scale": 2,
+ "fps": 30,
+ "assets": "/Users/carloslima/colisionautocenter/src/assets",
+ "logo": "logo.svg",
+ "cover": {"kicker": "Landing page · Funilaria · EUA", "hero": "a-abertura/0087.jpg", "detail": {"frame": "g-carro/0091.jpg", "x": 60, "y": 260, "w": 1300, "h": 470, "width": 600, "left": 420}},
+ "reel": {
+  "duration": 27.4,
+  "transition": 0.35,
+  "background": "/assets/photos/sedan-reflect.jpg",
+  "theme": {
+   "ink": "#0b0b0c",
+   "text": "#FFFFFF",
+   "label": "#3b9ad0",
+   "font": "Inter",
+   "fontUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@500&display=block",
+   "logoWidth": 300,
+   "logoTop": 980,
+   "shade": "linear-gradient(to bottom, rgba(11,11,12,0) 45%, rgba(11,11,12,.8) 100%)"
+  },
+  "outro": {
+   "from": 25.0,
+   "sign": 25.9
+  },
+  "dof": [
+   {
+    "from": 3.4,
+    "to": 25.3,
+    "blur": 3,
+    "w": 64,
+    "h": 48
+   }
+  ],
+  "shots": [
+   {
+    "take": "a-abertura",
+    "takeAt": 0,
+    "from": 0,
+    "to": 3.6,
+    "keys": [
+     {
+      "t": 0,
+      "x": 720,
+      "y": 450,
+      "s": 0.6,
+      "rx": 7,
+      "ry": -9,
+      "rz": 0,
+      "dx": 0,
+      "dy": -150
+     },
+     {
+      "t": 2.8,
+      "s": 0.645,
+      "rx": 3,
+      "ry": -3,
+      "dy": -140
+     },
+     {
+      "t": 3.6,
+      "x": 440,
+      "y": 400,
+      "s": 1.25,
+      "rx": 16,
+      "ry": -26,
+      "rz": -3,
+      "dy": 0
+     }
+    ]
+   },
+   {
+    "take": "b-chegada",
+    "takeAt": 3.6,
+    "from": 3.6,
+    "to": 10.0,
+    "cut": "none",
+    "keys": [
+     {
+      "t": 3.6,
+      "x": 440,
+      "y": 400,
+      "s": 1.25,
+      "rx": 16,
+      "ry": -26,
+      "rz": -3,
+      "dx": 0,
+      "dy": 0
+     },
+     {
+      "t": 10.3,
+      "x": 640,
+      "y": 420,
+      "s": 1.5,
+      "rx": 9,
+      "ry": -13,
+      "rz": -1.5
+     }
+    ]
+   },
+   {
+    "take": "c-icones",
+    "takeAt": 9.7,
+    "from": 10.0,
+    "to": 13.2,
+    "keys": [
+     {
+      "t": 9.6,
+      "x": 480,
+      "y": 400,
+      "s": 1.7,
+      "rx": 12,
+      "ry": 20,
+      "rz": 2,
+      "dx": 0,
+      "dy": 0
+     },
+     {
+      "t": 13.6,
+      "x": 900,
+      "y": 430,
+      "s": 1.85,
+      "rx": 7,
+      "ry": 12,
+      "rz": 1
+     }
+    ]
+   },
+   {
+    "take": "d-autoridade",
+    "takeAt": 12.9,
+    "from": 13.2,
+    "to": 16.4,
+    "keys": [
+     {
+      "t": 12.8,
+      "x": 820,
+      "y": 430,
+      "s": 1.5,
+      "rx": 9,
+      "ry": -22,
+      "rz": -2,
+      "dx": 0,
+      "dy": 0
+     },
+     {
+      "t": 16.8,
+      "x": 480,
+      "y": 480,
+      "s": 1.65,
+      "rx": 6,
+      "ry": -12,
+      "rz": -1
+     }
+    ]
+   },
+   {
+    "take": "e-publico",
+    "takeAt": 16.1,
+    "from": 16.4,
+    "to": 19.6,
+    "keys": [
+     {
+      "t": 16.0,
+      "x": 900,
+      "y": 360,
+      "s": 1.6,
+      "rx": 10,
+      "ry": 24,
+      "rz": 3,
+      "dx": 0,
+      "dy": 0
+     },
+     {
+      "t": 20.0,
+      "x": 980,
+      "y": 420,
+      "s": 1.75,
+      "rx": 6,
+      "ry": 15,
+      "rz": 1
+     }
+    ]
+   },
+   {
+    "take": "f-faq",
+    "takeAt": 19.2,
+    "from": 19.6,
+    "to": 22.6,
+    "keys": [
+     {
+      "t": 19.2,
+      "x": 760,
+      "y": 300,
+      "s": 1.5,
+      "rx": 14,
+      "ry": -16,
+      "rz": -2,
+      "dx": 0,
+      "dy": 0
+     },
+     {
+      "t": 23.0,
+      "x": 820,
+      "y": 330,
+      "s": 1.65,
+      "rx": 8,
+      "ry": -8,
+      "rz": -1
+     }
+    ]
+   },
+   {
+    "take": "g-carro",
+    "takeAt": 22.3,
+    "from": 22.6,
+    "to": 27.4,
+    "keys": [
+     {
+      "t": 22.2,
+      "x": 760,
+      "y": 440,
+      "s": 1.6,
+      "rx": 14,
+      "ry": 20,
+      "rz": 2,
+      "dx": 0,
+      "dy": 0
+     },
+     {
+      "t": 24.9,
+      "x": 720,
+      "y": 560,
+      "s": 1.75,
+      "rx": 9,
+      "ry": 13,
+      "rz": 1
+     },
+     {
+      "t": 26.6,
+      "x": 720,
+      "y": 450,
+      "s": 0.62,
+      "rx": 3,
+      "ry": -2,
+      "rz": 0,
+      "dy": -110
+     },
+     {
+      "t": 27.4,
+      "s": 0.61,
+      "rx": 2,
+      "ry": -1
+     }
+    ]
+   }
+  ]
+ },
+ "takes": [
+  {
+   "id": "a-abertura",
+   "settle": 0.3,
+   "duration": 4.4
+  },
+  {
+   "id": "b-chegada",
+   "settle": 0.4,
+   "duration": 6.6,
+   "actions": [
+    {
+     "t": 0.3,
+     "scroll": 2400,
+     "duration": 6.0
+    }
+   ]
+  },
+  {
+   "id": "c-icones",
+   "at": 1880,
+   "settle": 1.2,
+   "duration": 4.0,
+   "actions": [
+    {
+     "t": 0.1,
+     "scroll": 2250,
+     "duration": 3.4
+    }
+   ]
+  },
+  {
+   "id": "d-autoridade",
+   "at": 2550,
+   "settle": 1.2,
+   "duration": 4.0,
+   "actions": [
+    {
+     "t": 0.1,
+     "scroll": 3150,
+     "duration": 3.4
+    }
+   ]
+  },
+  {
+   "id": "e-publico",
+   "at": 3550,
+   "settle": 1.2,
+   "duration": 4.0,
+   "actions": [
+    {
+     "t": 0.1,
+     "scroll": 3850,
+     "duration": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f-faq",
+   "at": 5150,
+   "settle": 1.2,
+   "duration": 4.0,
+   "actions": [
+    {
+     "t": 0.1,
+     "scroll": 5305,
+     "duration": 1.0
+    },
+    {
+     "t": 1.4,
+     "move": [
+      760,
+      195
+     ]
+    },
+    {
+     "t": 1.6,
+     "click": [
+      760,
+      195
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g-carro",
+   "at": 4050,
+   "settle": 1.0,
+   "duration": 4.6,
+   "actions": [
+    {
+     "t": 0.1,
+     "scroll": 4400,
+     "duration": 2.6
+    }
+   ]
+  }
+ ]
+}

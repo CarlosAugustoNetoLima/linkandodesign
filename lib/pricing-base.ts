@@ -4,9 +4,10 @@ export type PriceKey = ServiceKey | "siteAdvanced" | "naming";
 export type Currency = "BRL" | "EUR" | "USD";
 export type Fit = "ok" | "abaixo" | "sem-info" | "sem-base";
 
-type Base = {
+export type Base = {
   floor: number;
   eurFactor: number;
+  usdFactor: number | null;
   min: Partial<Record<PriceKey, number>> & Record<ServiceKey, number>;
   max: Partial<Record<PriceKey, number>>;
 };
@@ -25,7 +26,7 @@ export const SERVICE_LABEL: Record<ServiceKey, string> = {
 
 let cached: Base | null | undefined;
 
-function loadBase(): Base | null {
+export function loadBase(): Base | null {
   if (cached !== undefined) return cached;
   cached = null;
   const raw = process.env.PRICING_BASE;
@@ -42,7 +43,8 @@ function loadBase(): Base | null {
       if (Number(b.min?.[k]) > 0) min[k] = Number(b.min[k]);
       if (Number(b.max?.[k]) > 0) max[k] = Number(b.max[k]);
     }
-    if (ok) cached = { floor: Number(b.floor), eurFactor: Number(b.eurFactor), min, max };
+    const usdFactor = Number(b.usdFactor) > 0 ? Number(b.usdFactor) : null;
+    if (ok) cached = { floor: Number(b.floor), eurFactor: Number(b.eurFactor), usdFactor, min, max };
     else console.error("[pricing-base] PRICING_BASE incompleta: qualificação desligada");
   } catch {
     console.error("[pricing-base] PRICING_BASE não é um JSON válido: qualificação desligada");
@@ -69,11 +71,15 @@ function currencyOf(symbol: string | undefined, word: string | undefined, fallba
   return fallback;
 }
 
+// "entre 15 e 30 mil": o "mil" do fim vale para o início da faixa também.
+const RANGE = /(\d+(?:[.,]\d+)?)(\s*(?:e|a|at[ée]|-|–)\s*)(\d+(?:[.,]\d+)?)\s?(mil\b|k\b)/gi;
+
 export function moneyIn(text: string, fallback: Currency): Money[] {
   const out: Money[] = [];
+  const spread = text.replace(RANGE, (_m, a: string, sep: string, b: string, mult: string) => `${a} ${mult}${sep}${b} ${mult}`);
   const re = new RegExp(MONEY.source, MONEY.flags);
   let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
+  while ((m = re.exec(spread))) {
     if (m[0] === "") {
       re.lastIndex++;
       continue;
@@ -124,6 +130,8 @@ export type Qualification = {
   minSum: number | null;
 };
 
+const LESS_THAN = /\b(menos de|abaixo de|inferior a|under|less than|below)\b/i;
+
 export function qualify(
   visitorTexts: string[],
   locale: "pt" | "en",
@@ -133,14 +141,18 @@ export function qualify(
   const fallback: Currency = locale === "pt" ? "BRL" : "USD";
   const all = visitorTexts.join("\n");
   const services = extracted?.length ? extracted : servicesIn(all);
-  const said = visitorTexts.flatMap((t) => moneyIn(t, fallback));
-  const budget = said.length ? said[said.length - 1] : null;
+  // Orçamento: o menor valor da última mensagem do visitante que cita dinheiro ("entre 15 e 30 mil" = 15 mil).
+  const budgetText = [...visitorTexts].reverse().find((t) => moneyIn(t, fallback).length > 0);
+  const said = budgetText ? moneyIn(budgetText, fallback) : [];
+  let budget = said.length ? said.reduce((low, m) => (m.amount < low.amount ? m : low)) : null;
+  // "Menos de <valor>": o teto não é o orçamento; fica logo abaixo dele.
+  if (budget && said.length === 1 && LESS_THAN.test(budgetText ?? "")) budget = { ...budget, amount: budget.amount - 1 };
   const base = loadBase();
 
   if (!budget) return { fit: "sem-info", services, budget, minSum: null };
-  if (!base || budget.currency === "USD") return { fit: "sem-base", services, budget, minSum: null };
+  const factor = !base ? null : budget.currency === "EUR" ? base.eurFactor : budget.currency === "USD" ? base.usdFactor : 1;
+  if (!base || factor === null) return { fit: "sem-base", services, budget, minSum: null };
 
-  const factor = budget.currency === "EUR" ? base.eurFactor : 1;
   const sum = services.reduce((s, k) => s + base.min[k], 0) + extraMin;
   const minSum = Math.max(base.floor, sum) * factor;
   return { fit: budget.amount < minSum ? "abaixo" : "ok", services, budget, minSum };
@@ -173,6 +185,14 @@ export function hasBase(): boolean {
   return loadBase() !== null;
 }
 
+// Quantas unidades da moeda valem 1 real (BRL → 1). Null quando falta o fator.
+export function currencyFactor(currency: Currency): number | null {
+  if (currency === "BRL") return 1;
+  const base = loadBase();
+  if (!base) return null;
+  return currency === "EUR" ? base.eurFactor : base.usdFactor;
+}
+
 export function priceKeys(services: ServiceKey[], mods: Modifiers = {}): PriceKey[] {
   const base = loadBase();
   const keys: PriceKey[] = services.map((k) =>
@@ -194,7 +214,7 @@ export function priceBand(services: ServiceKey[], mods: Modifiers = {}): Band | 
 
 export const PRICE_KEY_LABEL: Record<PriceKey, string> = {
   ...SERVICE_LABEL,
-  siteAdvanced: "Site avançado (3D, efeitos pesados ou vários idiomas)",
+  siteAdvanced: "Site avançado (3D, efeitos pesados, loja ou 3+ idiomas)",
   naming: "Naming",
 };
 

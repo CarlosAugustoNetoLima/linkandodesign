@@ -11,6 +11,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -144,5 +145,27 @@ body {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Conteúdo do box de /diagnostico entra depois da expansão */
+.diag-content-in {
+  animation: diag-content-in 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+@keyframes diag-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diag-content-in {
+    animation: none;
   }
 }

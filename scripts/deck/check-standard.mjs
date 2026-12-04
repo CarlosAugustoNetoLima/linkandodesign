@@ -92,10 +92,12 @@ async function check({ file, exportName, deck }) {
   if (!deck.seo?.title || !deck.seo?.description) fail('seo.title e seo.description são obrigatórios');
 
   const imp = indexSrc.match(new RegExp(`import \\{ (\\w+) \\} from "\\./${file}"`));
-  const arr = (indexSrc.match(/decks: Deck\[\] = \[([^\]]*)\]/) || [])[1] ?? '';
+  const arr = (indexSrc.match(/(?:decks|all): Deck\[\] = \[([^\]]*)\]/) || [])[1] ?? '';
   const nomes = arr.split(',').map((s) => s.trim()).filter(Boolean);
+  const ocultos = (indexSrc.match(/HIDDEN = new Set\(\[([^\]]*)\]/) || [])[1] ?? '';
   if (!imp) fail('não está importado em lib/decks/index.ts');
   else if (!nomes.includes(imp[1])) fail(`importado mas fora da lista \`decks\` em lib/decks/index.ts`);
+  else if (ocultos.includes(`"${deck.slug}"`)) fail('está em HIDDEN em lib/decks/index.ts (fora do site)');
   else {
     ok('registrado em lib/decks/index.ts');
     if (nomes.indexOf(imp[1]) + 1 !== deck.index) warn(`\`index\` do dossiê é ${deck.index}, mas a posição no hub é ${nomes.indexOf(imp[1]) + 1}`);

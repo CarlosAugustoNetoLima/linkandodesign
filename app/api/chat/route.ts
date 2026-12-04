@@ -3,6 +3,7 @@ import {
   asksContact,
   buildSystemPrompt,
   conversationState,
+  ensureCompletionMarker,
   extractionReply,
   fixGenderedThanks,
   isExtractionAttempt,
@@ -13,6 +14,8 @@ import {
   type ReplyIssue,
 } from "@/lib/chat-context";
 import { BRIEFING_FIELDS } from "@/lib/briefing-fields";
+import { budgetFor, budgetMarker } from "@/lib/budget-options";
+import { guessOptions, normalizeOptionsMarker, OPTIONS_MARKER_RE, optionsInText } from "@/lib/diagnosis-options";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { extractBriefing, missingRequired } from "@/lib/lead-proposal";
 import { llmAttempts, type Turn } from "@/lib/llm";
@@ -23,6 +26,8 @@ export const maxDuration = 40;
 
 
 type IncomingMessage = { role: "user" | "assistant"; content: string };
+
+const DIAG_MARKER_RE = /\[\[\s*diagnostico-(completo|fora)\s*\]\]/i;
 
 const hits = new Map<string, number[]>();
 const lastTurn = new Map<string, number>();
@@ -43,7 +48,7 @@ function tooFast(ip: string) {
 export async function POST(req: Request) {
   if (!allowedOrigin(req)) return new Response("Origem não permitida", { status: 403 });
   if (oversized(req)) return new Response("Corpo muito grande", { status: 413 });
-  let body: { messages?: IncomingMessage[]; locale?: string; website?: string };
+  let body: { messages?: IncomingMessage[]; locale?: string; website?: string; budgetCurrency?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -111,6 +116,7 @@ export async function POST(req: Request) {
   let text = "";
   let rejected: { text: string; issue: ReplyIssue } | null = null;
   let correction = "";
+  let options: string | null = null;
   for (const attempt of attempts) {
     if (Date.now() > deadline) break;
     try {
@@ -119,13 +125,16 @@ export async function POST(req: Request) {
         console.warn(`[chat] ${attempt.name} devolveu resposta vazia`);
         continue;
       }
-      const problem = validateReply(out, locale, state, visitorText) ?? (await missingGate(out));
+      // Marcador de opções não entra na validação: o texto é checado sem ele.
+      const plain = out.replace(OPTIONS_MARKER_RE, "").trimEnd();
+      const problem = validateReply(plain, locale, state, visitorText) ?? (await missingGate(plain));
       if (!problem) {
-        text = out;
+        text = ensureCompletionMarker(plain, cleaned, state);
+        options = optionsInText(out) ?? guessOptions(plain);
         break;
       }
       console.warn(`[chat] ${attempt.name} reprovada (${problem.code})`);
-      rejected = { text: out, issue: problem };
+      rejected = { text: plain, issue: problem };
       correction = `\n\n## CORREÇÃO OBRIGATÓRIA (sua resposta anterior foi rejeitada)\n${problem.message}`;
     } catch (err) {
       console.warn(`[chat] ${attempt.name} falhou:`, err instanceof Error ? err.message : err);
@@ -135,6 +144,14 @@ export async function POST(req: Request) {
 
   if (!text) return new Response("Agente IA indisponível", { status: 503 });
   if (pt) text = fixGenderedThanks(text);
+  // Orçamento: as faixas vêm da base (servidor); sem base não há botões.
+  const budget = options === "budget" ? budgetFor(locale, req.headers.get("x-vercel-ip-country"), req.headers.get("accept-language"), body.budgetCurrency) : null;
+  if (options === "budget" && !budget) options = null;
+  // Com fechamento (completo ou fora) não há botões; senão o marcador de opções vai na última linha.
+  if (options && !DIAG_MARKER_RE.test(text)) {
+    text = normalizeOptionsMarker(`${text}\n[[opcoes:${options}]]`);
+    if (budget) text += `\n${budgetMarker(budget)}`;
+  }
 
   return new Response(text, {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },

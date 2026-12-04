@@ -36,6 +36,7 @@ Nome e e-mail não ficam aqui: o chat pede sempre no fim, depois de todos os obr
 - [brand_audience] Para quem é a marca: quem é o público que você quer atrair? | Who is the brand for: which audience do you want to attract?
 - [brand_message] Que valores e que personalidade a marca precisa transmitir? | Which values and personality does the brand need to convey?
 - [brand_usage] Onde a marca vai aparecer mais: digital, impresso, embalagem, fachada, uniforme? | Where will the brand appear most: digital, print, packaging, signage, uniforms?
+- [brand_deliverables] Além do logo e do manual da marca, quais peças você precisa prontas: redes sociais, papelaria, apresentação, embalagem, sinalização? | Besides the logo and the brand guidelines, which pieces do you need ready: social media, stationery, presentation, packaging, signage?
 - [brand_references] Tem marcas que você ama e outras que não quer parecer de jeito nenhum? | Are there brands you love, and others you definitely don't want to look like?
 
 ### Bom saber
@@ -51,6 +52,7 @@ Nome e e-mail não ficam aqui: o chat pede sempre no fim, depois de todos os obr
 - [identity_keep] Tem algo da marca atual que precisa ser mantido, como nome, cor ou símbolo? | Is there anything in the current brand that must be kept, such as the name, a colour or the symbol?
 - [brand_audience] Para quem é a marca: quem é o público que você quer atrair? | Who is the brand for: which audience do you want to attract?
 - [brand_usage] Onde a marca vai aparecer mais: digital, impresso, embalagem, fachada, uniforme? | Where will the brand appear most: digital, print, packaging, signage, uniforms?
+- [brand_deliverables] Além do logo e do manual da marca, quais peças você precisa prontas: redes sociais, papelaria, apresentação, embalagem, sinalização? | Besides the logo and the brand guidelines, which pieces do you need ready: social media, stationery, presentation, packaging, signage?
 - [brand_references] Tem marcas que você ama e outras que não quer parecer de jeito nenhum? | Are there brands you love, and others you definitely don't want to look like?
 
 ### Bom saber
@@ -66,9 +68,9 @@ Nome e e-mail não ficam aqui: o chat pede sempre no fim, depois de todos os obr
 ### Obrigatório antes do e-mail
 - [site_goal] Qual é o objetivo principal do site e qual ação a pessoa deve fazer nele: pedir orçamento, comprar, agendar? | What is the site's main goal, and what should visitors do on it: request a quote, buy, book?
 - [site_pages] Quais páginas ou seções você imagina? | Which pages or sections do you have in mind?
+- [site_visual] Que nível de visual você imagina: um site limpo e direto, com animações e vídeo, ou uma experiência com 3D e efeitos? | What level of visuals do you have in mind: a clean, straightforward site, one with animation and video, or an experience with 3D and effects?
 - [site_content] Quem vai fornecer os textos e as fotos? | Who will provide the copy and photos?
 - [site_domain] Você já tem domínio? Onde ele está registrado e quem tem o acesso? | Do you already have a domain? Where is it registered, and who has access?
-- [site_hosting] Já existe hospedagem? Com quem está e quem tem o acesso? | Is there hosting already? With which provider, and who has access?
 - [site_features] Precisa de alguma integração ou funcionalidade, como agenda, CRM, pagamento, loja ou formulário? | Do you need any integration or feature, such as booking, CRM, payments, a shop or forms?
 - [site_languages] Em quais idiomas o site precisa estar? | Which languages does the site need?
 - [site_maintenance] Depois de pronto, quem vai atualizar o site? | Once it's live, who will update the site?
@@ -76,6 +78,7 @@ Nome e e-mail não ficam aqui: o chat pede sempre no fim, depois de todos os obr
 ### Bom saber
 - [site_email] Vocês já têm e-mail profissional com o domínio da empresa? | Do you already have professional email on the company domain?
 - [site_analytics] Vocês têm acesso ao Google Analytics e ao Search Console do site? | Do you have access to the site's Google Analytics and Search Console?
+- [site_hosting] Já existe hospedagem? Com quem está e quem tem o acesso? | Is there hosting already? With which provider, and who has access?
 
 ### Alerta
 - [no_domain_access] O cliente não tem acesso ao domínio ou não sabe quem tem (ex.: quem fez o site antigo) | The client has no access to the domain or doesn't know who has it
@@ -87,6 +90,7 @@ Nome e e-mail não ficam aqui: o chat pede sempre no fim, depois de todos os obr
 - [site_current_issues] Qual é o link do site atual e o que não funciona nele hoje? | What is the link to the current site, and what doesn't work on it today?
 - [site_goal] Qual é o objetivo principal do site e qual ação a pessoa deve fazer nele: pedir orçamento, comprar, agendar? | What is the site's main goal, and what should visitors do on it: request a quote, buy, book?
 - [site_pages] Quais páginas ou seções você imagina? | Which pages or sections do you have in mind?
+- [site_visual] Que nível de visual você imagina: um site limpo e direto, com animações e vídeo, ou uma experiência com 3D e efeitos? | What level of visuals do you have in mind: a clean, straightforward site, one with animation and video, or an experience with 3D and effects?
 - [site_content] Quem vai fornecer os textos e as fotos? | Who will provide the copy and photos?
 - [site_domain] Você já tem domínio? Onde ele está registrado e quem tem o acesso? | Do you already have a domain? Where is it registered, and who has access?
 - [site_hosting] Já existe hospedagem? Com quem está e quem tem o acesso? | Is there hosting already? With which provider, and who has access?
@@ -108,6 +112,7 @@ Nome e e-mail não ficam aqui: o chat pede sempre no fim, depois de todos os obr
 ### Obrigatório antes do e-mail
 - [landing_offer] Qual é a oferta ou o produto da página? | What is the offer or product of the page?
 - [landing_action] O que a pessoa deve fazer na página: comprar, se cadastrar ou entrar em contato? | What should people do on the page: buy, sign up or get in touch?
+- [site_visual] Que nível de visual você imagina: um site limpo e direto, com animações e vídeo, ou uma experiência com 3D e efeitos? | What level of visuals do you have in mind: a clean, straightforward site, one with animation and video, or an experience with 3D and effects?
 - [landing_traffic] De onde vão vir as visitas: anúncios, Instagram, e-mail? | Where will the visits come from: ads, Instagram, email?
 - [landing_tracking] Vai precisar de pixel ou de medição, como Meta, Google Ads ou Analytics? | Will you need a pixel or tracking, such as Meta, Google Ads or Analytics?
 - [landing_campaign] Quando a campanha começa e até quando vai? | When does the campaign start, and how long will it run?
@@ -122,6 +127,9 @@ Nome e e-mail não ficam aqui: o chat pede sempre no fim, depois de todos os obr
 
 ### Obrigatório antes do e-mail
 - [system_process] Como o processo funciona hoje, passo a passo, e onde costuma dar errado? | How does the process work today, step by step, and where does it usually go wrong?
+- [system_scope] Você precisa do design das telas, ou também do desenvolvimento do sistema funcionando? | Do you need the screen design, or also the development of a working system?
+- [system_modules] Quais partes o sistema precisa ter, por exemplo cadastro, agenda, financeiro, relatórios? | Which parts does the system need, for example records, scheduling, finance, reports?
+- [system_devices] Vai ser usado no computador, no celular ou nos dois? | Will it be used on desktop, on mobile, or both?
 - [system_users] Quem vai usar o sistema e quantas pessoas são? | Who will use the system, and how many people?
 - [system_tools] O que o sistema vai substituir: planilhas, outro sistema, WhatsApp? | What will the system replace: spreadsheets, another system, WhatsApp?
 - [system_integrations] Precisa conversar com algum outro sistema que vocês já usam? | Does it need to connect to any other system you already use?

@@ -4,10 +4,11 @@ import Anthropic from "@anthropic-ai/sdk";
 export type Turn = { role: "user" | "assistant"; content: string };
 
 const GEMINI_BASE = process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com/v1beta";
-const GEMINI_MODELS = [process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.6-flash"].filter(
+// Reservas leves: no teste de 2026-12-03 os Flash mais novos (3.6 a 3.8) davam 503 quase sempre.
+const GEMINI_MODELS = [process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"].filter(
   (m, i, all) => all.indexOf(m) === i,
 );
-const GEMINI_TIMEOUTS_MS = [8_000, 14_000];
+const GEMINI_TIMEOUTS_MS = [8_000, 9_000, 10_000];
 const CLAUDE_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 const MAX_TOKENS = 3072;
 

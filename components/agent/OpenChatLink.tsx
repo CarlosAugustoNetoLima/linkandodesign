@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { rememberDiagOrigin } from "@/lib/diag-transition";
 
 export default function OpenChatLink({
   className,
@@ -11,7 +14,14 @@ export default function OpenChatLink({
   onOpen?: () => void;
 }) {
   return (
-    <Link href="/diagnostico" className={className} onClick={onOpen}>
+    <Link
+      href="/diagnostico"
+      className={className}
+      onClick={() => {
+        rememberDiagOrigin();
+        onOpen?.();
+      }}
+    >
       {children}
     </Link>
   );

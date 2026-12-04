@@ -712,7 +712,7 @@ async function captureWithRetry(cfg, scene, dev, dir, browser) {
 async function updateManifest(outDir, cfg, entry) {
   const file = path.join(outDir, 'manifest.json');
   let m = { site: cfg.site, files: [] };
-  try { m = JSON.parse(await readFile(file, 'utf8')); } catch 
+  try { m = JSON.parse(await readFile(file, 'utf8')); } catch {}
   m.files = m.files.filter((f) => f.name !== entry.name);
   m.files.push(entry);
   const order = (n) => cfg.scenes.findIndex((s) => s.name === n);

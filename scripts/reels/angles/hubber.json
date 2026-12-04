@@ -1,0 +1,65 @@
+{
+  "url": "http://127.0.0.1:8032/index.html",
+  "viewport": { "width": 1440, "height": 900 },
+  "scale": 2,
+  "fps": 30,
+  "assets": "/Users/carloslima/hubber/hubber-site/assets/brand",
+  "logo": "logo.svg",
+  "cover": {"kicker": "Site · Marketing · Brasil e EUA", "hero": "a-abertura/0087.jpg", "detail": {"frame": "d-fases/0079.jpg", "x": 40, "y": 140, "w": 900, "h": 360}},
+  "reel": {
+    "duration": 27.4,
+    "transition": 0.35,
+    "background": "radial-gradient(120% 90% at 25% 15%, #005CFF 0%, #7a2bd6 35%, #FF009E 62%, #161616 100%)",
+    "theme": {
+      "ink": "#161616", "text": "#FFFFFF", "label": "#FF009E",
+      "font": "Archivo", "fontUrl": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500&display=block",
+      "signStretch": "125%", "logoWidth": 420, "logoTop": 1030,
+      "shade": "linear-gradient(to bottom, rgba(22,22,22,0) 50%, rgba(22,22,22,.7) 100%)"
+    },
+    "outro": { "from": 25.0, "sign": 25.9 },
+    "dof": [{ "from": 3.4, "to": 25.3, "blur": 3, "w": 64, "h": 48 }],
+    "shots": [
+      { "take": "a-abertura", "takeAt": 0, "from": 0, "to": 3.6, "keys": [
+        { "t": 0, "x": 720, "y": 450, "s": 0.6, "rx": 7, "ry": -9, "rz": 0, "dx": 0, "dy": -150 },
+        { "t": 2.8, "s": 0.645, "rx": 3, "ry": -3, "dy": -140 },
+        { "t": 3.6, "x": 470, "y": 420, "s": 1.25, "rx": 16, "ry": -26, "rz": -3, "dy": 0 } ] },
+      { "take": "b-chegada", "takeAt": 3.6, "from": 3.6, "to": 10.0, "cut": "none", "keys": [
+        { "t": 3.6, "x": 470, "y": 420, "s": 1.25, "rx": 16, "ry": -26, "rz": -3, "dx": 0, "dy": 0 },
+        { "t": 10.3, "x": 560, "y": 540, "s": 1.55, "rx": 9, "ry": -13, "rz": -1.5 } ] },
+      { "take": "c-virada", "takeAt": 9.7, "from": 10.0, "to": 13.2, "keys": [
+        { "t": 9.6, "x": 720, "y": 520, "s": 1.45, "rx": 12, "ry": 20, "rz": 2, "dx": 0, "dy": 0 },
+        { "t": 13.6, "x": 720, "y": 460, "s": 1.6, "rx": 7, "ry": 12, "rz": 1 } ] },
+      { "take": "d-fases", "takeAt": 12.9, "from": 13.2, "to": 16.4, "keys": [
+        { "t": 12.8, "x": 520, "y": 380, "s": 1.55, "rx": 9, "ry": -22, "rz": -2, "dx": 0, "dy": 0 },
+        { "t": 16.8, "x": 760, "y": 380, "s": 1.65, "rx": 6, "ry": -12, "rz": -1 } ] },
+      { "take": "e-cartas", "takeAt": 16.1, "from": 16.4, "to": 19.6, "keys": [
+        { "t": 16.0, "x": 760, "y": 470, "s": 1.45, "rx": 10, "ry": 24, "rz": 3, "dx": 0, "dy": 0 },
+        { "t": 20.0, "x": 900, "y": 480, "s": 1.6, "rx": 6, "ry": 15, "rz": 1 } ] },
+      { "take": "f-final", "takeAt": 19.2, "from": 19.6, "to": 22.6, "keys": [
+        { "t": 19.2, "x": 720, "y": 520, "s": 1.35, "rx": 14, "ry": -16, "rz": -2, "dx": 0, "dy": 0 },
+        { "t": 23.0, "x": 720, "y": 540, "s": 1.5, "rx": 8, "ry": -8, "rz": -1 } ] },
+      { "take": "g-rodape", "takeAt": 22.3, "from": 22.6, "to": 27.4, "keys": [
+        { "t": 22.2, "x": 600, "y": 420, "s": 1.9, "rx": 14, "ry": 20, "rz": 2, "dx": 0, "dy": 0 },
+        { "t": 24.9, "x": 360, "y": 380, "s": 2.0, "rx": 9, "ry": 13, "rz": 1 },
+        { "t": 26.6, "x": 720, "y": 450, "s": 0.62, "rx": 3, "ry": -2, "rz": 0, "dy": -110 },
+        { "t": 27.4, "s": 0.61, "rx": 2, "ry": -1 } ] }
+    ]
+  },
+  "takes": [
+    { "id": "a-abertura", "settle": 0.3, "duration": 4.4,
+      "actions": [{ "t": 0.0, "move": [900, 300] }],
+      "drags": [{ "t": 0.4, "duration": 3.8, "from": [900, 300], "to": [1250, 640] }] },
+    { "id": "b-chegada", "settle": 0.4, "duration": 6.6,
+      "actions": [{ "t": 0.3, "scroll": 3700, "duration": 6.0 }] },
+    { "id": "c-virada", "at": 4450, "settle": 1.0, "duration": 4.0,
+      "actions": [{ "t": 0.1, "scroll": 6650, "duration": 3.6 }] },
+    { "id": "d-fases", "at": 8300, "settle": 1.2, "duration": 4.0,
+      "actions": [{ "t": 0.1, "scroll": 10000, "duration": 3.4 }] },
+    { "id": "e-cartas", "at": 10450, "settle": 1.2, "duration": 4.0,
+      "actions": [{ "t": 0.1, "scroll": 12900, "duration": 3.6 }] },
+    { "id": "f-final", "at": 14900, "settle": 1.2, "duration": 4.0,
+      "actions": [{ "t": 0.1, "scroll": 15950, "duration": 3.2 }] },
+    { "id": "g-rodape", "at": 15800, "settle": 0.8, "duration": 4.6,
+      "actions": [{ "t": 0.1, "scroll": 16292, "duration": 2.4 }] }
+  ]
+}

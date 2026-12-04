@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { briefingCopy, type ServiceId } from "@/lib/briefing";
 import type { Locale } from "@/lib/i18n";
+import { BRIEFING_DRAFT_KEY } from "@/components/agent/useDiagnosisChat";
 
 const field =
   "w-full rounded-xl border border-line bg-surface px-4 py-3.5 text-base text-ink placeholder:text-ink/35 transition-colors focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10";
@@ -70,6 +71,7 @@ export default function BriefingForm({ locale }: { locale: Locale }) {
   const [v, setV] = useState<Values>(empty);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [fromChat, setFromChat] = useState(false);
 
   const set = (k: keyof Values) => (e: { target: { value: string } }) => {
     setV((cur) => ({ ...cur, [k]: e.target.value }));
@@ -88,6 +90,30 @@ export default function BriefingForm({ locale }: { locale: Locale }) {
     top.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     top.current?.focus({ preventScroll: true });
   }, [step, reduced]);
+
+  useEffect(() => {
+    let saved: { details?: unknown; email?: unknown } | null = null;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(BRIEFING_DRAFT_KEY) ?? "null");
+    } catch {
+      saved = null;
+    }
+    if (!saved) return;
+    const details = typeof saved.details === "string" ? saved.details : "";
+    const email = typeof saved.email === "string" ? saved.email : "";
+    if (!details && !email) return;
+    setV((cur) => ({ ...cur, details: cur.details || details, email: cur.email || email }));
+    setFromChat(true);
+  }, []);
+
+  useEffect(() => {
+    if (status !== "sent") return;
+    try {
+      sessionStorage.removeItem(BRIEFING_DRAFT_KEY);
+    } catch {
+      // sessionStorage indisponível: nada a limpar
+    }
+  }, [status]);
 
   function validate(s: number) {
     const next: Record<string, string> = {};
@@ -298,6 +324,7 @@ export default function BriefingForm({ locale }: { locale: Locale }) {
 
             {step === 2 && (
               <div className="mt-6 space-y-5">
+                {fromChat && <p className="text-sm text-muted">{t.project.fromChat}</p>}
                 <Field label={t.project.details} error={errors.details}>
                   <textarea
                     name="details"

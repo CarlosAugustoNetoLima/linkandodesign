@@ -2,8 +2,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { clean, isEmail, makeLimiter, sendSiteMail, smtpConfigured } from "@/lib/mail";
+import { chatLeadRow, recordLead } from "@/lib/crm";
 import { buildLeadEmail, prepareLeadExtras, type LeadInput } from "@/lib/lead-proposal";
-import { qualify } from "@/lib/pricing-base";
+import { currencyFactor, qualify } from "@/lib/pricing-base";
+import { sealToken, siteUrl, type ApprovePayload } from "@/lib/proposal-token";
 import { allowedOrigin, oversized } from "@/lib/request-guard";
 
 export const runtime = "nodejs";
@@ -17,7 +19,7 @@ const tooMany = makeLimiter(5, 60 * 60 * 1000);
 export async function POST(req: Request) {
   if (!allowedOrigin(req)) return Response.json({ error: "origin" }, { status: 403 });
   if (oversized(req, 200_000)) return Response.json({ error: "large" }, { status: 413 });
-  let body: { contact?: string; locale?: string; status?: string; messages?: Turn[]; website?: string };
+  let body: { contact?: string; locale?: string; status?: string; messages?: Turn[]; website?: string; currency?: string };
   try {
     body = await req.json();
   } catch {
@@ -35,7 +37,8 @@ export async function POST(req: Request) {
         !!m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string",
     )
     .slice(-80)
-    .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
+    // Marcadores internos (diagnostico-*, opcoes:*) não vão ao e-mail nem à planilha.
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 2000).replace(/\[\[[^\]]*\]\]/g, "").trim() }));
 
   const locale = body.locale === "en" ? "en" : "pt";
   const status: LeadInput["status"] = body.status === "complete" ? "complete" : body.status === "out" ? "out" : "partial";
@@ -52,8 +55,22 @@ export async function POST(req: Request) {
     return Response.json({ error: "not_configured" }, { status: 503 });
   }
 
-  const input: LeadInput = { contact, locale, status, turns };
-  const mail = buildLeadEmail(input, await prepareLeadExtras(input));
+  // Moeda que o visitante escolheu nas faixas: a proposta sai nela quando ele não informou um valor.
+  const currencyHint = body.currency === "BRL" || body.currency === "EUR" || body.currency === "USD" ? body.currency : undefined;
+  const input: LeadInput = { contact, locale, status, turns, currencyHint };
+  const extras = await prepareLeadExtras(input);
+  const p = extras.proposal;
+  const approve = p?.doc.email
+    ? sealToken(
+        "approve",
+        {
+          doc: p.doc,
+          internal: { lower: p.lower, upper: p.upper, factor: p.currency === "BRL" ? null : currencyFactor(p.currency), cls: extras.cls ?? "", notes: p.notes },
+        } satisfies ApprovePayload,
+        30,
+      )
+    : null;
+  const mail = buildLeadEmail(input, extras, { approve: approve ? `${siteUrl(req)}/proposta/aprovar/${approve}` : undefined });
 
   if (dryRun) {
     const dir = process.env.LEAD_DRY_RUN_DIR || join(tmpdir(), "linkando-lead");
@@ -65,15 +82,17 @@ export async function POST(req: Request) {
     return Response.json({ ok: true, dryRun: true });
   }
 
-  try {
-    await sendSiteMail({
+  const [sent] = await Promise.allSettled([
+    sendSiteMail({
       subject: mail.subject,
       text: mail.text,
       html: mail.html,
       replyTo: isEmail(contact) ? { address: contact } : undefined,
-    });
-  } catch (err) {
-    console.error("[chat/lead] falha ao enviar:", err);
+    }),
+    recordLead(chatLeadRow(input, extras)),
+  ]);
+  if (sent.status === "rejected") {
+    console.error("[chat/lead] falha ao enviar:", sent.reason);
     return Response.json({ error: "send_failed" }, { status: 502 });
   }
   return Response.json({ ok: true });

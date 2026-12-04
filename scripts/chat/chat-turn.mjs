@@ -25,6 +25,7 @@ const ipN = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 250, 7);
 
 s.messages.push({ role: "user", content: msg });
 let text = "", ok = false;
+const t0 = Date.now();
 for (let attempt = 0; attempt < 4 && !ok; attempt++) {
   try {
     const res = await fetch(BASE, {
@@ -47,10 +48,12 @@ const truncated = /problema de conex/.test(text);
 const done = DONE_RE.test(text);
 const out = OUT_RE.test(text);
 const clean = strip(text);
-s.messages.push({ role: "assistant", content: clean, ...(done ? { marker: true } : {}), ...(out ? { outMarker: true } : {}), ...(truncated ? { truncated: true } : {}) });
+s.messages.push({ role: "assistant", content: clean, ms: Date.now() - t0, ...(done ? { marker: true } : {}), ...(out ? { outMarker: true } : {}), ...(truncated ? { truncated: true } : {}) });
 if (done) s.done = true;
 if (out) s.out = true;
 writeFileSync(file, JSON.stringify(s, null, 2));
 console.log(clean);
+const opts = text.match(/\[\[\s*opcoes\s*:\s*([a-z_]+)\s*\]\]/i);
+if (opts) console.log(`[opções: ${opts[1].toLowerCase()}]`);
 if (done) console.log("\n[DIAGNÓSTICO FECHADO: o assistente encerrou. Pare aqui.]");
 if (out) console.log("\n[ENCERRADO COMO FORA DO PERFIL: o site mandaria a conversa com status out. Pare aqui.]");

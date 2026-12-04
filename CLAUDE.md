@@ -224,7 +224,7 @@ Cor do texto: `#EEFB6E` sobre `#27272B`. Velocidade moderada, pausa no hover.
 
 Página `/diagnostico` com a conversa em tela cheia (estilo ChatGPT), para onde levam todos os botões "Solicitar diagnóstico"; o botão redondo do canto é um atalho para ela. O **diagnóstico é gratuito** e a IA o conduz inteiro (`app/api/chat/route.ts` + prompt em `lib/chat-context.ts`): percorre todas as perguntas do briefing (`lib/briefing-fields.ts`), só pede nome e e-mail no fim, resume, confirma e fecha avisando que a proposta chega por e-mail em até 24h. Ao fechar, o servidor gera com a mesma LLM um rascunho de proposta (escopo, prazo, faixa de investimento da base interna) e manda ao Carlos por `/api/chat/lead`, junto das respostas campo a campo e da conversa; o cliente não recebe nada automático, o Carlos revisa e envia. Cita os cases (todos os decks de `/apresentacoes`, lidos de `lib/decks`), conhece os prazos típicos, **nunca cita preço** (valor só na proposta enviada por e-mail), não inventa fatos do estúdio e não promete resultado, data ou desconto. O orçamento que o visitante informa é comparado no servidor com a base interna de valores (`lib/pricing-base.ts`, números em `PRICING_BASE` no `.env`, fora do git porque o repositório é público); o modelo recebe só a instrução, sem número, e a classe (qualificado, a avaliar, fora do perfil) vai no e-mail do lead. O formulário `/briefing` é a alternativa. Fluxo, regras, travas e como testar: `docs/chat-diagnostico.md`.
 
-Provedores (ver `.env.local.example`): **Gemini no plano gratuito** primeiro (`GEMINI_API_KEY`), **Claude** opcional (`ANTHROPIC_API_KEY`, modelo em `ANTHROPIC_MODEL`, padrão `claude-sonnet-5-5`; `CHAT_PROVIDER=claude` o coloca como primeiro). **Fallback:** sem chave (ou com as APIs fora do ar), o chat usa as respostas roteirizadas abaixo em JavaScript puro — o site nunca quebra.
+Provedores (ver `.env.local.example`): **Gemini no plano gratuito** primeiro (`GEMINI_API_KEY`), **Claude** opcional (`ANTHROPIC_API_KEY`, modelo em `ANTHROPIC_MODEL`, padrão `claude-sonnet-5-5`; `CHAT_PROVIDER=claude` o coloca como primeiro). **Fallback:** sem chave (ou com as APIs fora do ar), o chat pede o e-mail, envia ao time a conversa até ali e leva o texto já escrito para o `/briefing` — o site nunca quebra e o lead não se perde. O script abaixo é a referência de tom.
 
 **Fluxo do agente:**
 ```
@@ -276,7 +276,7 @@ Site bilíngue com detecção geográfica:
 - **Brasil → português (`/pt`)** · **demais países → inglês (`/en`)**
 - `middleware.ts` detecta o país (geo da Vercel em produção; `Accept-Language` em dev) e redireciona caminhos sem locale. Cookie `NEXT_LOCALE` persiste a escolha; o seletor **PT · EN** no header permite override manual.
 - Rotas em `app/[locale]/…`, conteúdo nos dicionários de `lib/i18n.ts`, projetos com textos por idioma em `lib/projects.ts` (`getProjects(locale)`).
-- O agente IA responde no idioma da versão visitada (hint de locale no system prompt) e o fallback offline tem scripts PT e EN.
+- O agente IA responde no idioma da versão visitada (hint de locale no system prompt) e o resgate quando a IA cai tem textos PT e EN.
 
 ---
 

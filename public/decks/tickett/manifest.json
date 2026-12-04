@@ -35,10 +35,10 @@
       "width": 1440,
       "height": 900,
       "seconds": 13.5,
-      "bytes": 1016009,
+      "bytes": 972638,
       "crf": 26,
       "modo": "gpu",
-      "fps": 53.75,
+      "fps": 24.81,
       "outFps": 30
     },
     {
@@ -48,11 +48,11 @@
       "poster": "carousel-desktop.jpg",
       "width": 1440,
       "height": 900,
-      "seconds": 14.97,
-      "bytes": 1363226,
+      "seconds": 15.37,
+      "bytes": 1220089,
       "crf": 26,
       "modo": "gpu",
-      "fps": 13.3,
+      "fps": 9.43,
       "outFps": 30
     },
     {
@@ -62,11 +62,11 @@
       "poster": "top10-desktop.jpg",
       "width": 1440,
       "height": 900,
-      "seconds": 10.33,
-      "bytes": 710071,
+      "seconds": 11.57,
+      "bytes": 729457,
       "crf": 26,
       "modo": "gpu",
-      "fps": 58.97,
+      "fps": 29.04,
       "outFps": 30
     },
     {
@@ -76,11 +76,11 @@
       "poster": "bento-desktop.jpg",
       "width": 1440,
       "height": 900,
-      "seconds": 15.2,
-      "bytes": 1457052,
+      "seconds": 15.37,
+      "bytes": 1588556,
       "crf": 26,
       "modo": "gpu",
-      "fps": 47.21,
+      "fps": 33.22,
       "outFps": 30
     },
     {
@@ -90,11 +90,12 @@
       "poster": "venda-desktop.jpg",
       "width": 1280,
       "height": 800,
-      "seconds": 16.7,
-      "bytes": 182062,
+      "seconds": 16.67,
+      "bytes": 184405,
       "crf": 26,
       "modo": "gpu",
-      "fps": 11.26
+      "fps": 11.28,
+      "outFps": 30
     },
     {
       "name": "hero-mobile",
@@ -103,11 +104,12 @@
       "poster": "hero-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 12.87,
-      "bytes": 695052,
+      "seconds": 12.97,
+      "bytes": 769674,
       "crf": 26,
       "modo": "gpu",
-      "fps": 44.65
+      "fps": 44.25,
+      "outFps": 30
     },
     {
       "name": "idioma-desktop",
@@ -116,11 +118,11 @@
       "poster": "idioma-desktop.jpg",
       "width": 1440,
       "height": 900,
-      "seconds": 21.77,
-      "bytes": 949241,
+      "seconds": 24.43,
+      "bytes": 1501206,
       "crf": 26,
       "modo": "gpu",
-      "fps": 54.32,
+      "fps": 29,
       "outFps": 30
     },
     {
@@ -144,11 +146,11 @@
       "poster": "alertas-desktop.jpg",
       "width": 1440,
       "height": 900,
-      "seconds": 14.37,
-      "bytes": 282350,
+      "seconds": 15.2,
+      "bytes": 280093,
       "crf": 26,
       "modo": "gpu",
-      "fps": 54.02,
+      "fps": 31.83,
       "outFps": 30
     },
     {
@@ -269,11 +271,11 @@
       "poster": "inicio-desktop.jpg",
       "width": 1440,
       "height": 900,
-      "seconds": 12.03,
-      "bytes": 1648893,
+      "seconds": 12.2,
+      "bytes": 2154794,
       "crf": 26,
       "modo": "gpu",
-      "fps": 43.06,
+      "fps": 34.99,
       "outFps": 60
     },
     {
@@ -283,11 +285,11 @@
       "poster": "inicio-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 27.88,
-      "bytes": 2723231,
+      "seconds": 29.43,
+      "bytes": 3709587,
       "crf": 26,
       "modo": "gpu",
-      "fps": 56.35,
+      "fps": 32.32,
       "outFps": 60
     },
     {
@@ -297,11 +299,11 @@
       "poster": "nav-desktop.jpg",
       "width": 1440,
       "height": 900,
-      "seconds": 8.3,
-      "bytes": 373794,
+      "seconds": 8.77,
+      "bytes": 612706,
       "crf": 26,
       "modo": "gpu",
-      "fps": 43.07,
+      "fps": 30.51,
       "outFps": 30
     },
     {
@@ -311,11 +313,11 @@
       "poster": "nav-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 7.13,
-      "bytes": 427150,
+      "seconds": 7.33,
+      "bytes": 435051,
       "crf": 26,
       "modo": "gpu",
-      "fps": 49.67,
+      "fps": 39.79,
       "outFps": 30
     },
     {
@@ -325,11 +327,11 @@
       "poster": "carrossel-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 9.47,
-      "bytes": 532586,
+      "seconds": 9.8,
+      "bytes": 508603,
       "crf": 26,
       "modo": "gpu",
-      "fps": 20.19,
+      "fps": 18.69,
       "outFps": 30
     },
     {
@@ -339,11 +341,11 @@
       "poster": "top10-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 11.8,
-      "bytes": 568222,
+      "seconds": 11.5,
+      "bytes": 525489,
       "crf": 26,
       "modo": "gpu",
-      "fps": 38.69,
+      "fps": 39.6,
       "outFps": 30
     },
     {
@@ -353,11 +355,11 @@
       "poster": "detail-luz.jpg",
       "width": 960,
       "height": 720,
-      "seconds": 6.6,
-      "bytes": 155030,
+      "seconds": 7.87,
+      "bytes": 190864,
       "crf": 26,
       "modo": "gpu",
-      "fps": 42.07,
+      "fps": 15.91,
       "outFps": 30
     },
     {
@@ -368,10 +370,10 @@
       "width": 960,
       "height": 720,
       "seconds": 6.6,
-      "bytes": 105459,
+      "bytes": 91723,
       "crf": 26,
       "modo": "gpu",
-      "fps": 7.57,
+      "fps": 3.18,
       "outFps": 30
     },
     {
@@ -382,10 +384,10 @@
       "width": 960,
       "height": 720,
       "seconds": 6.6,
-      "bytes": 98769,
+      "bytes": 98048,
       "crf": 26,
       "modo": "gpu",
-      "fps": 8.93,
+      "fps": 9.53,
       "outFps": 30
     },
     {
@@ -395,11 +397,11 @@
       "poster": "detail-progresso.jpg",
       "width": 960,
       "height": 720,
-      "seconds": 10.13,
-      "bytes": 80575,
+      "seconds": 10.23,
+      "bytes": 77133,
       "crf": 26,
       "modo": "gpu",
-      "fps": 8.4,
+      "fps": 5.47,
       "outFps": 30
     },
     {
@@ -409,11 +411,11 @@
       "poster": "detail-top10.jpg",
       "width": 960,
       "height": 720,
-      "seconds": 6.13,
-      "bytes": 181517,
+      "seconds": 6.43,
+      "bytes": 194394,
       "crf": 26,
       "modo": "gpu",
-      "fps": 41.33,
+      "fps": 30.67,
       "outFps": 30
     },
     {
@@ -423,11 +425,11 @@
       "poster": "detail-filtros.jpg",
       "width": 960,
       "height": 720,
-      "seconds": 16.37,
-      "bytes": 399808,
+      "seconds": 16.73,
+      "bytes": 409835,
       "crf": 26,
       "modo": "gpu",
-      "fps": 18.07,
+      "fps": 10.94,
       "outFps": 30
     },
     {
@@ -437,11 +439,11 @@
       "poster": "detail-evento.jpg",
       "width": 960,
       "height": 720,
-      "seconds": 12.8,
-      "bytes": 414801,
+      "seconds": 12.93,
+      "bytes": 393199,
       "crf": 26,
       "modo": "gpu",
-      "fps": 28.61,
+      "fps": 21.03,
       "outFps": 30
     },
     {
@@ -451,11 +453,11 @@
       "poster": "detail-cartoes.jpg",
       "width": 960,
       "height": 720,
-      "seconds": 6.87,
-      "bytes": 148478,
+      "seconds": 7.23,
+      "bytes": 154961,
       "crf": 26,
       "modo": "gpu",
-      "fps": 44.31,
+      "fps": 30.53,
       "outFps": 30
     },
     {
@@ -465,11 +467,11 @@
       "poster": "checkout-desktop.jpg",
       "width": 1280,
       "height": 800,
-      "seconds": 14.47,
-      "bytes": 312162,
+      "seconds": 14.85,
+      "bytes": 329372,
       "crf": 26,
       "modo": "gpu",
-      "fps": 25.85,
+      "fps": 20.2,
       "outFps": 60
     },
     {
@@ -479,11 +481,11 @@
       "poster": "busca-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 10.45,
-      "bytes": 603830,
+      "seconds": 11,
+      "bytes": 640708,
       "crf": 26,
       "modo": "gpu",
-      "fps": 32.92,
+      "fps": 31.72,
       "outFps": 60
     },
     {
@@ -493,11 +495,11 @@
       "poster": "filtros-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 5.82,
-      "bytes": 246044,
+      "seconds": 5.93,
+      "bytes": 242554,
       "crf": 26,
       "modo": "gpu",
-      "fps": 10.31,
+      "fps": 9.76,
       "outFps": 60
     },
     {
@@ -507,11 +509,11 @@
       "poster": "evento-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 7.95,
-      "bytes": 463689,
+      "seconds": 7.97,
+      "bytes": 451044,
       "crf": 26,
       "modo": "gpu",
-      "fps": 39.52,
+      "fps": 40.16,
       "outFps": 60
     },
     {
@@ -521,11 +523,11 @@
       "poster": "checkout-mobile.jpg",
       "width": 520,
       "height": 1126,
-      "seconds": 11.85,
-      "bytes": 409804,
+      "seconds": 11.93,
+      "bytes": 404354,
       "crf": 26,
       "modo": "gpu",
-      "fps": 12.16,
+      "fps": 12.33,
       "outFps": 60
     },
     {
@@ -535,11 +537,11 @@
       "poster": "vitrine-desktop.jpg",
       "width": 1280,
       "height": 800,
-      "seconds": 24.43,
-      "bytes": 3794536,
-      "crf": 26,
+      "seconds": 25.57,
+      "bytes": 3534670,
+      "crf": 28,
       "modo": "gpu",
-      "fps": 39.92,
+      "fps": 26.68,
       "outFps": 30
     }
   ]

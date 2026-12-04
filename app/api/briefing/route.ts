@@ -6,6 +6,7 @@ import {
   deadlineLabelPt,
   serviceLabelPt,
 } from "@/lib/briefing";
+import { briefingLeadRow, recordLead } from "@/lib/crm";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { clean, esc, isEmail, makeLimiter, oneLine, sendSiteMail, smtpConfigured } from "@/lib/mail";
 import { allowedOrigin, oversized } from "@/lib/request-guard";
@@ -85,15 +86,30 @@ export async function POST(req: Request) {
 <p style="margin-top:24px;color:#666;font-size:13px">Responder a este e-mail responde direto para ${esc(email)}.</p>
 </div>`;
 
-  try {
-    await sendSiteMail({
+  const [sent] = await Promise.allSettled([
+    sendSiteMail({
       subject: `Novo pedido de diagnóstico — ${oneLine(name)} · ${serviceNames.join(" + ")}`,
       text,
       html,
       replyTo: { name: oneLine(name), address: email },
-    });
-  } catch (err) {
-    console.error("[briefing] falha ao enviar:", err);
+    }),
+    recordLead(
+      briefingLeadRow({
+        locale,
+        name,
+        email,
+        phone,
+        company,
+        services: serviceNames,
+        deadline: deadline ? deadlineLabelPt(deadline) : "",
+        budget: budget ? budgetLabel(locale, budget) : "",
+        details,
+        reference,
+      }),
+    ),
+  ]);
+  if (sent.status === "rejected") {
+    console.error("[briefing] falha ao enviar:", sent.reason);
     return Response.json({ error: "send_failed" }, { status: 502 });
   }
 

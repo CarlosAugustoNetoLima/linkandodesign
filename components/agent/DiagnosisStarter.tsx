@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUp } from "lucide-react";
+import { rememberDiagOrigin, rememberHeroHeight } from "@/lib/diag-transition";
 
 export const DIAG_START_KEY = "linkando:diag-start";
 
@@ -30,6 +31,10 @@ export default function DiagnosisStarter({ placeholder, sendLabel, note, quickAr
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
   }, [input]);
+
+  useEffect(() => {
+    rememberHeroHeight();
+  }, []);
 
   useEffect(() => {
     const el = quickRef.current;
@@ -63,8 +68,10 @@ export default function DiagnosisStarter({ placeholder, sendLabel, note, quickAr
     sent.current = true;
     try {
       sessionStorage.setItem(DIAG_START_KEY, text);
+      rememberDiagOrigin();
       router.push("/diagnostico");
     } catch {
+      rememberDiagOrigin();
       router.push(`/diagnostico?q=${encodeURIComponent(text)}`);
     }
   }

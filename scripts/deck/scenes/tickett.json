@@ -37,7 +37,7 @@
           "ms": 13500
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "maxBytes": 16777216
     },
     {
@@ -114,7 +114,7 @@
           "ms": 3000
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "maxBytes": 16777216
     },
     {
@@ -198,7 +198,7 @@
           "ms": 1200
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "maxBytes": 16777216
     },
     {
@@ -291,7 +291,7 @@
           "ms": 600
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "maxBytes": 16777216
     },
     {
@@ -396,7 +396,7 @@
           "ms": 1000
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "hero-mobile",
@@ -438,7 +438,7 @@
           "ms": 1200
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "idioma-desktop",
@@ -558,7 +558,7 @@
           "ms": 2000
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "maxBytes": 16777216
     },
     {
@@ -639,7 +639,7 @@
         }
       ],
       "noCookies": true,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "alertas-desktop",
@@ -750,7 +750,7 @@
           "ms": 600
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "maxBytes": 16777216
     },
     {
@@ -828,7 +828,7 @@
           "ms": 1200
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "detail-cartao",
@@ -886,7 +886,7 @@
         }
       ],
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "detail-pausa",
@@ -965,7 +965,7 @@
         }
       ],
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "detail-mapa",
@@ -1009,7 +1009,7 @@
         }
       ],
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "detail-categorias",
@@ -1071,7 +1071,7 @@
         }
       ],
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "detail-calendario",
@@ -1149,7 +1149,7 @@
         }
       ],
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "detail-compartilhar",
@@ -1227,7 +1227,7 @@
         }
       ],
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "detail-comprar",
@@ -1314,7 +1314,7 @@
         }
       ],
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "inicio-desktop",
@@ -1385,7 +1385,7 @@
           "ms": 1500
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "inicio-mobile",
@@ -1452,7 +1452,7 @@
           "ms": 1500
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "venda-pagina-mobile",
@@ -1511,7 +1511,7 @@
           "ms": 1500
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "nav-desktop",
@@ -1584,7 +1584,7 @@
           "ms": 800
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "maxBytes": 16777216
     },
     {
@@ -1634,7 +1634,7 @@
           "ms": 1200
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "carrossel-mobile",
@@ -1689,7 +1689,7 @@
           "ms": 2000
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();"
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();"
     },
     {
       "name": "top10-mobile",
@@ -1812,7 +1812,7 @@
           "ms": 800
         }
       ],
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "minFps": 2
     },
     {
@@ -1823,7 +1823,7 @@
         "w": 1440
       },
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "cursor": true,
       "url": "https://tickett.com/pt-PT",
       "name": "detail-luz",
@@ -1919,7 +1919,7 @@
         "w": 760
       },
       "minFps": 2,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "url": "https://tickett.com/pt-PT",
       "setup": [
         {
@@ -1973,7 +1973,7 @@
         "w": 760
       },
       "minFps": 2,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "url": "https://tickett.com/pt-PT",
       "setup": [
         {
@@ -2027,7 +2027,7 @@
       },
       "minFps": 1,
       "cursor": true,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "url": "https://tickett.com/pt-PT",
       "setup": [
         {
@@ -2087,7 +2087,7 @@
         "w": 1440
       },
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "cursor": true,
       "url": "https://tickett.com/pt-PT",
       "name": "detail-top10",
@@ -2161,7 +2161,7 @@
         "w": 1440
       },
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "cursor": true,
       "url": "https://tickett.com/pt-PT/eventos",
       "name": "detail-filtros",
@@ -2292,7 +2292,7 @@
         "w": 1440
       },
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "cursor": true,
       "url": "https://tickett.com/pt-PT/event/2022/the-calling-tour-portugal-2027-lisboa-23-abril-",
       "name": "detail-evento",
@@ -2378,7 +2378,7 @@
         "w": 1440
       },
       "minFps": 1,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "cursor": true,
       "url": "https://tickett.com/pt-PT",
       "name": "detail-cartoes",
@@ -2463,7 +2463,7 @@
       "endFade": 900,
       "cursor": true,
       "maxBytes": 8388608,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "url": "https://tickett-linkando.vercel.app/pt-PT/checkout/2022",
       "setup": [
         {
@@ -2574,7 +2574,7 @@
       "fps": 60,
       "endFade": 900,
       "maxBytes": 9437184,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "url": "https://tickett.com/pt-PT",
       "setup": [
         {
@@ -2638,7 +2638,7 @@
       "fps": 60,
       "endFade": 900,
       "maxBytes": 9437184,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "url": "https://tickett.com/pt-PT/eventos",
       "setup": [
         {
@@ -2691,7 +2691,7 @@
       "fps": 60,
       "endFade": 900,
       "maxBytes": 9437184,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "url": "https://tickett.com/pt-PT/event/2022/the-calling-tour-portugal-2027-lisboa-23-abril-",
       "setup": [
         {
@@ -2743,7 +2743,7 @@
       "fps": 60,
       "endFade": 900,
       "maxBytes": 9437184,
-      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const run=()=>{if(!document.body)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement&&n.parentElement.tagName==='SCRIPT')continue;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'');}re.lastIndex=0;}};setInterval(run,60);document.addEventListener('DOMContentLoaded',run);})();",
+      "initScript": "(()=>{const re=/(€\\s?\\d[\\d.,]*|\\d[\\d.,]*\\s?€)/g;const fix=(n)=>{if(n.parentElement&&n.parentElement.tagName===\"SCRIPT\")return;re.lastIndex=0;if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,\"\");}re.lastIndex=0;};const run=(root)=>{root=root||document.body;if(!root)return;if(root.nodeType===3){fix(root);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))fix(n);};new MutationObserver((ms)=>{for(const m of ms){if(m.type===\"characterData\")fix(m.target);else m.addedNodes.forEach((a)=>run(a));}}).observe(document,{subtree:true,childList:true,characterData:true});setInterval(()=>run(),60);document.addEventListener(\"DOMContentLoaded\",()=>run());})();",
       "url": "https://tickett-linkando.vercel.app/pt-PT/checkout/2022",
       "setup": [
         {
