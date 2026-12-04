@@ -9,8 +9,9 @@ const needles = [
   "HOURLY_MIN",
   "URGENCY_PCT",
   "PIX_DISCOUNT_PCT",
-  "site_domain",
-  "brand_availability",
+  // Texto das perguntas do playbook. Os ids (site_domain etc.) vão ao cliente de propósito, nos botões do diagnóstico.
+  "Onde ele está registrado e quem tem o acesso",
+  "Where is it registered, and who has access",
   "deadline_short",
   "budget_low",
   "Lembrete final",
